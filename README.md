@@ -18,3 +18,9 @@ LAN=1 python3 app.py      # 區網（手機可用，僅限可信任 Wi-Fi）
 
 ## 讓同仁在外面也能用（免費）
 雙擊「啟動簽到系統（外網可用）.command」，會用 Cloudflare 免費 Tunnel 產生 `https://xxxx.trycloudflare.com` 網址（每次啟動會變），同仁需帳號密碼登入。電腦要保持開機，關閉視窗即停止對外。
+
+## 固定網址（ngrok 免費版）
+1. 到 https://ngrok.com 註冊免費帳號。
+2. Dashboard →「Your Authtoken」複製授權碼，在終端機執行：`~/.cache/ngrok config add-authtoken 你的授權碼`（授權碼等於密碼，勿外流）。
+3. Dashboard →「Domains」建立免費網域（如 `xxx.ngrok-free.app`），把網域（不含 https://）存成 `data/ngrok_domain.txt`。
+4. 之後雙擊「啟動簽到系統（固定網址）.command」，同仁固定用 `https://你的網域` 登入。
