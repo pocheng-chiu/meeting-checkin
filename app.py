@@ -72,7 +72,7 @@ def start_session(username):
     session.clear(); session["u"] = username; session["csrf"] = secrets.token_hex(16); session.permanent = True
 
 def auth_page(title, sub, form):
-    return f"""<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>{title}</title><style>{CSS}</style>
+    return f"""<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>{title}</title>{FAVICON}<style>{CSS}</style>
 {FXBG}<main style="max-width:440px;padding-top:9vh"><div class=logo style="margin-bottom:26px;font-size:22px">影響策略中心<small>MEETING CHECK-IN</small></div>
 <form class=card method=post><h3 style="font-size:20px">{title}</h3><div class=sub style="margin:-6px 0 18px;font-size:14px">{sub}</div>{form}</form></main><script>{JS}</script>"""
 
@@ -569,6 +569,11 @@ const cn=document.getElementById('cnt');if(cn&&!RM){const tot=document.querySele
 """
 CSS = CSS + FXCSS
 JS = JS + FXJS
+FAVICON = ('<link rel=icon type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E'
+ '%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%23d4a59a%27/%3E%3Cstop offset=%271%27 stop-color=%27%23c8ab86%27/%3E%3C/linearGradient%3E%3C/defs%3E'
+ '%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%231e2023%27/%3E'
+ '%3Cpath d=%27M14 24V14h10M40 14h10v10M50 40v10H40M24 50H14V40%27 fill=%27none%27 stroke=%27url(%23g)%27 stroke-width=%275%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E'
+ '%3Cpath d=%27M23 33l7 7 12-14%27 fill=%27none%27 stroke=%27%23a9c4aa%27 stroke-width=%275.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">')
 E = html.escape
 WD = "一二三四五六日"
 TYPES = [("站立會議", "每天", "", "t1"), ("中心例會", "每週", "", "t2")]
@@ -587,7 +592,7 @@ def page(title, sub, body, cur="/", actions="", center=False):
     me = (f'<div class=me><a href=/account>{E(u["display"])}</a><span class="chip mu">{ROLES[u["role"]][0]}</span><a href=/logout style="color:var(--mut)">登出</a></div>') if u else ""
     out = f"""<!doctype html><html lang=zh-Hant><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=theme-color content="#1e2023">
-<title>{E(title)}｜影響策略中心</title><style>{CSS}</style>
+<title>{E(title)}｜影響策略中心</title>{FAVICON}<style>{CSS}</style>
 {FXBG}<header><div class=hd><a class=logo href="/" title="回今日簽到" style="cursor:pointer">影響策略中心<small>MEETING CHECK-IN</small></a><nav class=tabs>{nav}</nav>{me}</div></header>
 <main>{sub if center else f'<div class=top><div><h1>{title}</h1><div class=sub>{sub}</div></div><div>{actions}</div></div>'}{body}</main>
 <div id=ld><div><div class=sp2></div><b>處理中…</b><div class=sub style="font-size:13px">請稍候，大張照片需要幾秒鐘</div></div></div>
