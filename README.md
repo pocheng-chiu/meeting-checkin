@@ -15,3 +15,6 @@ LAN=1 python3 app.py      # 區網（手機可用，僅限可信任 Wi-Fi）
 首次開啟會要求建立第一位管理員（只能在本機建立）。
 
 詳細規格見 `docs/規格說明.pdf`。
+
+## 讓同仁在外面也能用（免費）
+雙擊「啟動簽到系統（外網可用）.command」，會用 Cloudflare 免費 Tunnel 產生 `https://xxxx.trycloudflare.com` 網址（每次啟動會變），同仁需帳號密碼登入。電腦要保持開機，關閉視窗即停止對外。

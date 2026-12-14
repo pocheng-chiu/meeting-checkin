@@ -24,7 +24,7 @@ ROLES = {"admin": ("管理員", 3), "recorder": ("簽到員", 2)}
 KEY_FILE = os.path.join(DATA, "secret.key")
 if not os.path.exists(KEY_FILE): open(KEY_FILE, "w").write(secrets.token_hex(32))
 app.secret_key = open(KEY_FILE).read().strip()
-app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax", PERMANENT_SESSION_LIFETIME=datetime.timedelta(days=14))
+app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax", SESSION_COOKIE_SECURE=os.environ.get("TUNNEL") == "1", PERMANENT_SESSION_LIFETIME=datetime.timedelta(days=14))
 _fails = {}
 def generate_password_hash(pw): return _gph(pw, method="pbkdf2:sha256:600000")
 DUMMY_HASH = generate_password_hash("dummy")
@@ -43,7 +43,11 @@ def pw_err(pw):
     if not (re.search(r"[A-Za-z]", pw) and re.search(r"[0-9]", pw)): return "密碼須同時包含英文字母與數字"
     return ""
 
-def is_local(): return request.remote_addr in ("127.0.0.1", "::1")
+def is_local():
+    # 經 Cloudflare Tunnel 進來的請求 remote_addr 也是 127.0.0.1，必須用 header 排除，避免外網冒充本機
+    if request.headers.get("CF-Connecting-IP") or request.headers.get("X-Forwarded-For"): return False
+    return request.remote_addr in ("127.0.0.1", "::1")
+def client_ip(): return request.headers.get("CF-Connecting-IP") or request.remote_addr
 def user_count(): return db().execute("SELECT COUNT(*) FROM users").fetchone()[0]
 def rank_needed(p):
     if p == "/" or p.startswith(("/scan", "/save")): return 2
@@ -107,7 +111,7 @@ def login():
     if user_count() == 0: return redirect("/setup")
     m = ""
     if request.method == "POST":
-        un = request.form.get("username", "").strip().lower(); key = f"{request.remote_addr}|{un}"; now = time.time()
+        un = request.form.get("username", "").strip().lower(); key = f"{client_ip()}|{un}"; now = time.time()
         _fails[key] = [t for t in _fails.get(key, []) if now - t < 300]
         row = db().execute("SELECT * FROM users WHERE username=?", (un,)).fetchone()
         ok = check_password_hash(row["pw_hash"] if row else DUMMY_HASH, request.form.get("password", ""))
