@@ -73,7 +73,7 @@ def start_session(username):
 
 def auth_page(title, sub, form):
     return f"""<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>{title}</title>{FAVICON}<style>{CSS}</style>
-{FXBG}<main style="max-width:440px;padding-top:9vh"><div class=logo style="margin-bottom:26px;font-size:22px">影響策略中心<small>MEETING CHECK-IN</small></div>
+{FXBG}<main style="max-width:440px;padding-top:9vh"><div class=logo style="margin-bottom:26px;font-size:22px;text-align:center">影響策略中心<small>MEETING CHECK-IN</small></div>
 <form class=card method=post><h3 style="font-size:20px">{title}</h3><div class=sub style="margin:-6px 0 18px;font-size:14px">{sub}</div>{form}</form></main><script>{JS}</script>"""
 
 EYE = ('<button type=button class=eye aria-label="顯示或隱藏密碼"><svg viewBox="0 0 24 24" stroke-linecap=round stroke-linejoin=round>'
