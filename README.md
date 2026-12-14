@@ -1,0 +1,17 @@
+# 影響策略中心 會議簽到系統
+
+用大合照臉部辨識，自動產出出缺席與月報表。支援「站立會議」與「中心例會」，管理員／簽到員兩種權限。
+
+- 辨識：OpenCV YuNet（偵測）＋ SFace（特徵），餘弦相似度 ≥ 0.363
+- 後端：Python 3.9+ / Flask，資料存本機 SQLite 與 JSON
+- 臉部資料只存在本機 `data/`（已被 .gitignore 排除，請勿上傳）
+
+## 安裝與執行
+```bash
+pip3 install flask opencv-python numpy pillow openpyxl
+python3 app.py            # 本機：http://127.0.0.1:5050
+LAN=1 python3 app.py      # 區網（手機可用，僅限可信任 Wi-Fi）
+```
+首次開啟會要求建立第一位管理員（只能在本機建立）。
+
+詳細規格見 `docs/規格說明.pdf`。

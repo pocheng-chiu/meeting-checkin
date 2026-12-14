@@ -1,0 +1,7 @@
+# 個資與機密：絕對不可上傳
+data/
+*.db
+secret.key
+__pycache__/
+.DS_Store
+docs/spec.html
