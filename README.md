@@ -24,3 +24,8 @@ LAN=1 python3 app.py      # 區網（手機可用，僅限可信任 Wi-Fi）
 2. Dashboard →「Your Authtoken」複製授權碼，在終端機執行：`~/.cache/ngrok config add-authtoken 你的授權碼`（授權碼等於密碼，勿外流）。
 3. Dashboard →「Domains」建立免費網域（如 `xxx.ngrok-free.app`），把網域（不含 https://）存成 `data/ngrok_domain.txt`。
 4. 之後雙擊「啟動簽到系統（固定網址）.command」，同仁固定用 `https://你的網域` 登入。
+
+## 純瀏覽器版（GitHub Pages，免伺服器）
+`docs/` 是不需要伺服器的版本：臉部辨識（YuNet＋SFace，onnxruntime-web）直接在瀏覽器裡跑，
+名冊與會議紀錄存在使用者自己裝置的瀏覽器（IndexedDB），照片與臉部資料不會上傳；可匯出／匯入 JSON 備份與下載月報表 CSV。
+限制：資料不會在不同裝置之間同步，也沒有帳號與權限。
